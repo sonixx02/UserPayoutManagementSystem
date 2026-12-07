@@ -169,7 +169,7 @@ The project follows a layered architecture.
 
 ---
 
-# Assignment Example
+# Example: Advance Payout and Reconciliation
 
 Three pending sales worth **₹40** each.
 
