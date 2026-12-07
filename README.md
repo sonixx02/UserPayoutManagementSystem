@@ -1,4 +1,3 @@
-````md
 # User Payout Management System
 
 A backend application that manages payouts for affiliate sales.
@@ -15,22 +14,22 @@ Built using **Node.js**, **Express**, and **SQLite**.
 
 ## Project Documents
 
-- `DESIGN.md` – Complete low level design
-- `DECISIONS.md` – Design decisions and trade offs
+- `docs/DESIGN.md` – System overview and architecture
+- `docs/DECISIONS.md` – Design decisions and trade-offs
 
 ---
 
-# Run the project
+## Run the project
 
 Clone the repository and install the dependencies.
 
 ```bash
-git clone <repo-url>
-cd user-payout-management-system
+git clone https://github.com/sonixx02/UserPayoutManagementSystem.git
+cd UserPayoutManagementSystem
 npm install
 ```
 
-Run the assignment example.
+Run the reconciliation demo.
 
 ```bash
 npm run demo
@@ -56,7 +55,7 @@ npm test
 
 ---
 
-# How it works
+## How it works
 
 - Money is stored in **paise** instead of decimal values.
 - Every balance update is stored as a transaction.
@@ -68,7 +67,7 @@ npm test
 
 ---
 
-# Assignment example
+## Example: Advance and Final Settlement
 
 Three pending sales worth **₹40** each.
 
@@ -102,7 +101,7 @@ produces the same result.
 
 ---
 
-# API Endpoints
+## API Endpoints
 
 | Method | Endpoint |
 |---------|----------|
@@ -122,7 +121,7 @@ produces the same result.
 
 ---
 
-# Finding IDs
+## Finding IDs
 
 Some endpoints need IDs returned by earlier requests.
 
@@ -133,7 +132,7 @@ Some endpoints need IDs returned by earlier requests.
 
 ---
 
-# Using Swagger
+## Using Swagger
 
 If you're testing the API from **/docs**, follow this order.
 
@@ -263,46 +262,46 @@ The withdrawn amount will be credited back automatically.
 
 ---
 
-# Example using curl
+## Example using curl
 
 ```bash
-# Create a user
+## Create a user
 curl -X POST localhost:3000/users \
 -H "Content-Type: application/json" \
 -d '{"id":"john_doe"}'
 
-# Create a sale
+## Create a sale
 curl -X POST localhost:3000/sales \
 -H "Content-Type: application/json" \
 -d '{"userId":"john_doe","brand":"brand_1","earning":40}'
 
-# Run the advance payout job
+## Run the advance payout job
 curl -X POST localhost:3000/jobs/advance-payout \
 -H "Content-Type: application/json" \
 -d '{"userId":"john_doe"}'
 
-# Get the advance payout ID
+## Get the advance payout ID
 curl localhost:3000/users/john_doe/payouts
 
-# Mark the advance payout as successful
+## Mark the advance payout as successful
 curl -X POST localhost:3000/payouts/<advancePayoutId>/status \
 -H "Content-Type: application/json" \
 -d '{"status":"success"}'
 
-# Reconcile the sale
+## Reconcile the sale
 curl -X POST localhost:3000/sales/<saleId>/reconcile \
 -H "Content-Type: application/json" \
 -d '{"status":"approved"}'
 
-# Check the balance
+## Check the balance
 curl localhost:3000/users/john_doe/balance
 
-# Withdraw money
+## Withdraw money
 curl -X POST localhost:3000/users/john_doe/withdrawals \
 -H "Content-Type: application/json" \
 -d '{"amount":36}'
 
-# Simulate a failed payout
+## Simulate a failed payout
 curl -X POST localhost:3000/payouts/<withdrawalPayoutId>/status \
 -H "Content-Type: application/json" \
 -d '{"status":"failed"}'
@@ -310,7 +309,7 @@ curl -X POST localhost:3000/payouts/<withdrawalPayoutId>/status \
 
 ---
 
-# Seed data
+## Seed data
 
 When the server starts, it creates a few brands and a demo user.
 
@@ -330,7 +329,7 @@ curl localhost:3000/users/demo_user/sales
 
 ---
 
-# Project Structure
+## Project Structure
 
 ```
 src
@@ -353,9 +352,9 @@ test
 
 
 
-# Future improvements
+## Future improvements
 
-These features were left out to keep the project focused on the assignment.
+Potential extensions for a production payment integration include:
 
 - Authentication and authorization.
 - Webhook signature verification.
@@ -375,6 +374,3 @@ More details about the design are available in the `docs` folder:
 - `docs/WORKFLOWS.md` – Sequence diagrams
 - `docs/EDGE_CASES.md` – Edge cases and validations
 - `docs/DECISIONS.md` – Design decisions
-
-
-
